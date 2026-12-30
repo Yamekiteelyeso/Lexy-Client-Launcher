@@ -18,15 +18,15 @@ Cliente de Minecraft con launcher Electron y mod Fabric para **Minecraft Java 1.
 ## Ejecutar el launcher en desarrollo
 
 1. Entra en `launcher/`.
-2. Copia `.env.example` a `.env` y configura `MICROSOFT_CLIENT_ID`.
-3. Ejecuta `npm install`.
-4. Ejecuta `npm run dev`.
+2. Ejecuta `npm install`.
+3. Ejecuta `npm run dev`.
+4. Al pulsar “Iniciar con Microsoft” por primera vez, pega el Application (client) ID público de Microsoft Entra. El launcher lo guardará en los datos locales de la aplicación. Como alternativa para desarrollo, puedes definir `MICROSOFT_CLIENT_ID` en el entorno antes de iniciar Electron.
 
 El launcher guarda el directorio de juego dentro de `%APPDATA%/Lexy Client/game`. En la primera instalación descargará metadata, cliente, bibliotecas y objetos del índice de assets de Mojang. Después instala Fabric desde Meta Fabric.
 
 ## Microsoft OAuth
 
-Registra una aplicación en Microsoft Entra ID como **public client / mobile and desktop application**. Habilita el flujo de código de dispositivo y agrega los permisos delegados `XboxLive.signin` y `offline_access`. Define el Client ID en `launcher/.env` como `MICROSOFT_CLIENT_ID`. No se necesita ni debe incluir un client secret en el cliente.
+Registra una aplicación en Microsoft Entra ID como **public client / mobile and desktop application**. Habilita el flujo de código de dispositivo y agrega los permisos delegados `XboxLive.signin` y `offline_access`. En el primer inicio de sesión, el launcher solicita el Application (client) ID y lo persiste en los datos de usuario de Electron. También acepta la variable de entorno `MICROSOFT_CLIENT_ID`. No se necesita ni debe incluir un client secret en el cliente.
 
 El flujo implementado realiza OAuth device-code, Xbox Live, XSTS, Minecraft Services y consulta el perfil Java. Los tokens se guardan cifrados con `safeStorage` de Electron.
 
@@ -34,7 +34,7 @@ El flujo implementado realiza OAuth device-code, Xbox Live, XSTS, Minecraft Serv
 
 ```bash
 cd launcher
-npm ci
+npm install
 npm run dist:win
 ```
 
