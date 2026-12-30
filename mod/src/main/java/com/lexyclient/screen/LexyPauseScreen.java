@@ -43,8 +43,7 @@ public final class LexyPauseScreen extends Screen {
                 client.setScreen(new SelectWorldScreen(this))).dimensions(206, bottomY, 86, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Open to LAN"), button ->
                 client.setScreen(new OpenToLanScreen(this))).dimensions(298, bottomY, 94, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Folder"), button ->
-                client.openGameDir()).dimensions(width - 86, bottomY, 72, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Folder"), button -> net.minecraft.util.Util.getOperatingSystem().open(client.runDirectory)).dimensions(width - 86, bottomY, 72, 20).build());
     }
 
     @Override
