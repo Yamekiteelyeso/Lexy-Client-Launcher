@@ -32,9 +32,33 @@ export class AuthService {
   constructor({ safeStorage, userDataPath }) {
     this.safeStorage = safeStorage;
     this.storagePath = path.join(userDataPath, "account.enc");
+    this.clientIdPath = path.join(userDataPath, "microsoft-client-id.json");
     this.clientId = process.env.MICROSOFT_CLIENT_ID || "";
     this.pendingDevice = null;
     this.session = null;
+  }
+
+  async configureClientId(rawValue) {
+    const value = String(rawValue || "").trim();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)) {
+      throw new Error("El Client ID debe ser un GUID válido de Microsoft Entra.");
+    }
+    this.clientId = value;
+    await fs.mkdir(path.dirname(this.clientIdPath), { recursive: true });
+    await fs.writeFile(this.clientIdPath, JSON.stringify({ clientId: value }), { mode: 0o600 });
+    return true;
+  }
+
+  async #ensureClientId() {
+    if (this.clientId) return this.clientId;
+    try {
+      const saved = JSON.parse(await fs.readFile(this.clientIdPath, "utf8"));
+      if (typeof saved.clientId === "string") this.clientId = saved.clientId;
+    } catch {}
+    if (!this.clientId) {
+      throw new Error("Falta configurar el Microsoft Application (client) ID. Pégalo desde tu registro de Microsoft Entra.");
+    }
+    return this.clientId;
   }
 
   async #persist() {
@@ -64,7 +88,7 @@ export class AuthService {
   }
 
   async beginMicrosoftDeviceFlow() {
-    if (!this.clientId) throw new Error("Falta MICROSOFT_CLIENT_ID. Configúralo en launcher/.env y reinicia.");
+    await this.#ensureClientId();
     const response = await fetch(DEVICE_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -200,15 +224,12 @@ export class AuthService {
       })
     });
     const refreshed = await readJson(response);
-    const profile = session.profile;
-    this.session = {
-      ...session,
-      accessToken: refreshed.access_token,
-      refreshToken: refreshed.refresh_token || session.refreshToken,
-      expiresAt: Date.now() + Number(refreshed.expires_in || 3600) * 1000,
-      profile
-    };
-    await this.#persist();
+    // A refreshed Microsoft OAuth token is not a Minecraft Services token.
+    // Exchange it again through XBL and XSTS before using it to launch Java.
+    await this.#completeXboxLogin({
+      ...refreshed,
+      refresh_token: refreshed.refresh_token || session.refreshToken
+    });
     return this.session.accessToken;
   }
 
