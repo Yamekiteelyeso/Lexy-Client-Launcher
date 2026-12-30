@@ -38,10 +38,16 @@ public final class ModuleConfigScreen extends Screen {
         addDrawableChild(yField);
         addDrawableChild(scaleField);
         addDrawableChild(colorField);
+        addDrawableChild(ButtonWidget.builder(Text.literal(
+                "Estilo: " + ("CUSTOM".equalsIgnoreCase(options.hudStyle) ? "Lexy Client" : "Vanilla")), button -> {
+            options.hudStyle = "CUSTOM".equalsIgnoreCase(options.hudStyle) ? "VANILLA" : "CUSTOM";
+            LexyClient.saveConfig();
+            client.setScreen(new ModuleConfigScreen(moduleId));
+        }).dimensions(x, y + 132, 238, 22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Guardar"), button -> save())
-                .dimensions(x, y + 143, 115, 22).build());
+                .dimensions(x, y + 160, 115, 22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Volver"), button ->
-                client.setScreen(new ModMenuScreen(module.category()))).dimensions(x + 123, y + 143, 115, 22).build());
+                client.setScreen(new ModMenuScreen(module.category()))).dimensions(x + 123, y + 160, 115, 22).build());
     }
 
     private TextFieldWidget field(int x, int y, String hint, String value) {
