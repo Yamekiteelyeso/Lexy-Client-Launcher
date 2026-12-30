@@ -82,7 +82,16 @@ async function loginMicrosoft() {
   const button = $("#microsoftButton");
   setBusy(button, true, "Conectando...");
   try {
-    const flow = await window.lexy.auth.beginMicrosoft();
+    let flow;
+    try {
+      flow = await window.lexy.auth.beginMicrosoft();
+    } catch (error) {
+      if (!error.message.includes("Falta configurar el Microsoft Application")) throw error;
+      const clientId = prompt("Pega el Microsoft Application (client) ID de tu registro público de Microsoft Entra:");
+      if (!clientId) throw error;
+      await window.lexy.auth.configureClientId(clientId.trim());
+      flow = await window.lexy.auth.beginMicrosoft();
+    }
     modal("Confirma tu cuenta Microsoft", `Abre la página de Microsoft y escribe el código ${flow.userCode}. Deja esta ventana abierta mientras autorizas el acceso.`, "Ya autoricé", async () => {
       try {
         toast("Esperando confirmación de Microsoft...");
