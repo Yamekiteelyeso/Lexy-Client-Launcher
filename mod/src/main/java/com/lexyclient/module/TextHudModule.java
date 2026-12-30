@@ -1,5 +1,6 @@
 package com.lexyclient.module;
 
+import com.lexyclient.LexyClient;
 import com.lexyclient.config.LexyConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -15,6 +16,7 @@ public abstract class TextHudModule extends ClientModule {
 
     @Override
     public final void render(MinecraftClient client, DrawContext context) {
+        if (!"CUSTOM".equalsIgnoreCase(LexyClient.CONFIG.hudStyle)) return;
         if (client.player == null || client.world == null || client.options.hudHidden) return;
         String value = getText(client);
         if (value == null || value.isBlank()) return;
