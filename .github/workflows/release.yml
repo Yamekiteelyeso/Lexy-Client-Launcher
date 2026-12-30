@@ -16,11 +16,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Build Electron launcher
+      - name: Build and publish Electron launcher
         working-directory: launcher
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm install
-          npm run dist:win
+          npm run build:renderer
+          npx electron-builder --win nsis --publish onTag
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -35,9 +38,6 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            launcher/release/*.exe
-            launcher/release/latest.yml
-            launcher/release/*.blockmap
             mod/build/libs/lexy-client-*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
