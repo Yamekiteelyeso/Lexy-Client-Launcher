@@ -24,7 +24,7 @@ public final class LexyTitleScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal("Cosmetics"),
                 button -> client.setScreen(new ModMenuScreen("Visual"))).dimensions(x, y + 62, 190, 25).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Screenshots / Folder"),
-                button -> client.openGameDir()).dimensions(x, y + 93, 190, 25).build());
+                button -> net.minecraft.util.Util.getOperatingSystem().open(client.runDirectory)).dimensions(x, y + 93, 190, 25).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("STORE / Mods"),
                 button -> client.setScreen(new ModMenuScreen())).dimensions(x, y + 129, 190, 25).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Options"),
