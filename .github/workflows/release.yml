@@ -24,6 +24,14 @@ jobs:
           npm install
           npm run build:renderer
           npx electron-builder --win nsis --publish never
+      - name: Upload Windows launcher installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexy-client-launcher-${{ github.run_number }}
+          if-no-files-found: error
+          path: |
+            launcher/release/*.exe
+            launcher/release/*.blockmap
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
