@@ -16,8 +16,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: launcher/package-lock.json
       - name: Build Electron launcher
         working-directory: launcher
         run: |
