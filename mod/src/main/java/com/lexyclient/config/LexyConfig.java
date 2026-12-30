@@ -55,6 +55,7 @@ public final class LexyConfig {
     public static final class ModuleOptions {
         public boolean enabled;
         public boolean favorite;
+        public String hudStyle = "CUSTOM";
         public int x = 12;
         public int y = 12;
         public float scale = 1.0f;
