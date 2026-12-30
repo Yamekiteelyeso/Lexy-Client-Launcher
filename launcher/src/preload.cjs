@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("lexy", Object.freeze({
   auth: Object.freeze({
+    configureClientId: clientId => ipcRenderer.invoke("auth:configure-client-id", clientId),
     beginMicrosoft: () => ipcRenderer.invoke("auth:begin"),
     finishMicrosoft: () => ipcRenderer.invoke("auth:finish"),
     loginOffline: name => ipcRenderer.invoke("auth:offline", name),
