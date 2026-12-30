@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https:;">
+  <title>Lexy Client</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">L</span><span>LEXY <b>CLIENT</b></span></div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="home"><span class="nav-symbol">⌂</span>Inicio</button>
+        <button class="nav-item" data-page="versions"><span class="nav-symbol">▧</span>Versiones</button>
+        <button class="nav-item" data-page="servers"><span class="nav-symbol">◎</span>Servidores</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="account-mini">
+          <div class="avatar-small" id="avatarInitial">L</div>
+          <div class="account-copy"><strong id="sidebarName">Sin sesión</strong><small id="sidebarState">Cuenta no conectada</small></div>
+          <button id="logoutButton" class="icon-button" title="Cerrar sesión" hidden>↗</button>
+        </div>
+        <button id="discordButton" class="discord-button">◈ <span>Discord</span><span class="external-mark">↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>LEXY CLIENT</span><i>/</i><b id="pageLabel">INICIO</b></div>
+        <div class="top-actions">
+          <span id="javaStatus" class="java-status"><i></i> Java 21</span>
+          <button id="microsoftButton" class="microsoft-button"><span class="ms-mark">⊞</span> Iniciar con Microsoft</button>
+        </div>
+      </header>
+
+      <section id="homePage" class="page active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> CLIENTE OPTIMIZADO · FABRIC</div>
+            <p class="hero-kicker">TU MINECRAFT. TU ESTILO.</p>
+            <h1>Lexy <span>Fabric</span><br><small>1.21.4</small></h1>
+            <p class="hero-description">Una experiencia limpia, rápida y hecha para jugar.</p>
+            <div class="hero-actions">
+              <button id="playButton" class="play-button"><span>▶</span> Jugar</button>
+              <select id="profileSelect" class="profile-select" aria-label="Perfil de juego">
+                <option value="fabric-loader-0.16.10-1.21.4">Lexy Fabric 1.21.4</option>
+              </select>
+            </div>
+            <div class="hero-footnote"><span class="status-check">✓</span> Fabric · Mods administrados · Java 21</div>
+          </div>
+          <div class="hero-visual">
+            <div class="character-glow"></div>
+            <canvas id="skinCanvas" width="440" height="520" aria-label="Vista 3D de personaje Minecraft"></canvas>
+            <div class="character-caption"><span class="character-dot"></span><span id="skinCaption">VISTA PREVIA DEL PERSONAJE</span></div>
+          </div>
+          <div class="hero-index">01 <span>/ 03</span></div>
+        </div>
+
+        <div class="section-heading"><div><span class="section-overline">EXPLORA</span><h2>Tu espacio de juego</h2></div><span class="section-note">LEXy CLIENT / 1.0</span></div>
+        <div class="home-grid">
+          <article class="feature-card promo-card">
+            <div class="promo-copy"><span class="card-kicker">PERSONALIZA TU EXPERIENCIA</span><h3>¡Dale estilo<br>a tu mundo!</h3><p>Optimiza, personaliza y juega a tu manera.</p><button data-page="versions" class="text-link">Explorar mods <span>→</span></button></div>
+            <div class="promo-orb"></div><div class="promo-lines"></div>
+          </article>
+          <article class="feature-card server-feature">
+            <div class="card-topline"><span class="card-kicker">SERVIDORES DESTACADOS</span><span class="tiny-live">LIVE</span></div>
+            <div class="server-entry"><div class="server-icon red-icon">L</div><div class="server-info"><strong>Hypixel</strong><small>mc.hypixel.net</small></div><span class="server-count" id="hypixelCount">--</span></div>
+            <div class="server-entry"><div class="server-icon dark-icon">P</div><div class="server-info"><strong>Minemen Club</strong><small>minemen.club</small></div><span class="server-count" id="minemenCount">--</span></div>
+            <button data-page="servers" class="text-link">Ver servidores <span>→</span></button>
+          </article>
+          <article class="feature-card discord-feature">
+            <div class="discord-symbol">◈</div><div><span class="card-kicker">COMUNIDAD LEXY</span><h3>Juega con<br>la comunidad.</h3><p>Noticias, soporte y novedades.</p><button id="discordCardButton" class="text-link">Unirse a Discord <span>↗</span></button></div>
+          </article>
+        </div>
+        <footer class="page-footer"><span>LEXY CLIENT © 2026</span><span>DISEÑADO PARA JUGAR</span></footer>
+      </section>
+
+      <section id="versionsPage" class="page">
+        <div class="page-heading"><div><span class="section-overline">CONFIGURACIÓN</span><h1>Versiones <span>y mods</span></h1><p>Administra tus instalaciones y componentes de juego.</p></div><button id="addVersionButton" class="primary-small">＋ Agregar versión</button></div>
+        <div class="versions-layout">
+          <div class="panel">
+            <div class="panel-heading"><div><h2>Instalaciones</h2><small>Versiones disponibles localmente</small></div><span class="panel-count" id="versionCount">0</span></div>
+            <div id="versionList" class="version-list"><div class="empty-state">Cargando instalaciones...</div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h2>Mods destacados</h2><small>Fabric · Minecraft 1.21.4</small></div><span class="panel-tag">MODRINTH</span></div>
+            <div id="featuredMods" class="featured-mods">
+              <div class="mod-row"><div class="mod-icon">S</div><div><strong>Sodium</strong><small>Renderizado optimizado</small></div><button data-mod="sodium" class="install-mod">＋</button></div>
+              <div class="mod-row"><div class="mod-icon">L</div><div><strong>Lithium</strong><small>Optimización lógica</small></div><button data-mod="lithium" class="install-mod">＋</button></div>
+              <div class="mod-row"><div class="mod-icon">I</div><div><strong>Iris Shaders</strong><small>Compatibilidad con shaders</small></div><button data-mod="iris" class="install-mod">＋</button></div>
+              <div class="mod-row"><div class="mod-icon">M</div><div><strong>Mod Menu</strong><small>Gestión de mods en juego</small></div><button data-mod="modmenu" class="install-mod">＋</button></div>
+            </div>
+            <div class="panel-divider"></div>
+            <div class="panel-heading compact"><div><h2>Mods instalados</h2><small>Activa o desactiva sin borrar el archivo</small></div></div>
+            <div id="installedMods" class="installed-mods"><div class="empty-state">Sin mods instalados.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="serversPage" class="page">
+        <div class="page-heading"><div><span class="section-overline">MULTIJUGADOR</span><h1>Servidores <span>destacados</span></h1><p>Estado consultado en vivo desde el servicio de estado de Minecraft.</p></div></div>
+        <div class="server-list-large">
+          <article class="server-large"><div class="server-icon red-icon">H</div><div class="server-info"><strong>Hypixel</strong><small>mc.hypixel.net</small></div><span id="hypixelStatus" class="server-pill">Consultando</span><span id="hypixelCountLarge" class="server-large-count">--</span><button class="copy-server" data-copy="mc.hypixel.net">Copiar IP</button></article>
+          <article class="server-large"><div class="server-icon dark-icon">M</div><div class="server-info"><strong>Minemen Club</strong><small>minemen.club</small></div><span id="minemenStatus" class="server-pill">Consultando</span><span id="minemenCountLarge" class="server-large-count">--</span><button class="copy-server" data-copy="minemen.club">Copiar IP</button></article>
+        </div>
+        <p class="server-disclaimer">Puedes cambiar esta lista en <code>launcher/src/renderer/app.js</code> para mostrar tus servidores.</p>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="modal" class="modal-backdrop" hidden><div class="modal"><button id="modalClose" class="modal-close">×</button><span class="section-overline">LEXY CLIENT</span><h2 id="modalTitle">Aviso</h2><p id="modalText"></p><div id="modalExtra"></div><button id="modalAction" class="primary-small">Continuar</button></div></div>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

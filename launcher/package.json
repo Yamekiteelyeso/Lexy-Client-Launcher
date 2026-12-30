@@ -1,0 +1,65 @@
+{
+  "name": "lexy-client-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lexy Client launcher for Minecraft Java 1.21.4",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1 --port 5173\" \"wait-on http://127.0.0.1:5173 && cross-env LEXY_DEV_SERVER=1 electron .\"",
+    "build:renderer": "vite build",
+    "start": "npm run build:renderer && electron .",
+    "dist:win": "npm run build:renderer && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "skinview3d": "^3.4.2",
+    "yauzl": "^3.2.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.0.12",
+    "vite": "^7.3.1",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.lexyclient.launcher",
+    "productName": "Lexy Client",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "renderer-dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Lexy-Client-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lexy Client"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Yamekiteelyeso",
+        "repo": "Lexy-Client-Launcher",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
