@@ -12,13 +12,31 @@ public abstract class TextHudModule extends ClientModule {
         super(config, id, name, category, description, defaultEnabled);
     }
 
+    private String cachedText = "";
+
     protected abstract String getText(MinecraftClient client);
+
+    @Override
+    public final boolean hasTick() {
+        return true;
+    }
+
+    @Override
+    public final void tick(MinecraftClient client) {
+        // Dynamic strings are refreshed at 20 TPS, not rebuilt in every render frame.
+        if (client.player == null || client.world == null || client.options.hudHidden) {
+            cachedText = "";
+            return;
+        }
+        cachedText = getText(client);
+    }
 
     @Override
     public final void render(MinecraftClient client, DrawContext context) {
         if (!"CUSTOM".equalsIgnoreCase(LexyClient.CONFIG.hudStyle)) return;
+        if (!"CUSTOM".equalsIgnoreCase(options.hudStyle)) return;
         if (client.player == null || client.world == null || client.options.hudHidden) return;
-        String value = getText(client);
+        String value = cachedText;
         if (value == null || value.isBlank()) return;
 
         float scale = Math.max(0.5f, Math.min(3.0f, options.scale));
