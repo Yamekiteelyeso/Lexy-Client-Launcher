@@ -67,7 +67,7 @@ public final class HudModules {
     public static final class Animations extends TextHudModule {
         public Animations(LexyConfig c) { super(c, "animations", "Animations", "Visual", "Indicador de estado de vuelo con élitros.", false); }
         @Override protected String getText(MinecraftClient client) {
-            return client.player.isFallFlying() ? "MOVEMENT  ELYTRA" : "";
+            return client.player.isGliding() ? "MOVEMENT  ELYTRA" : "";
         }
     }
 
