@@ -213,6 +213,7 @@ export class AuthService {
     if (session.profile.offline) return "0";
     if (session.expiresAt && session.expiresAt > Date.now() + 60_000) return session.accessToken;
     if (!session.refreshToken) throw new Error("La sesión expiró. Vuelve a iniciar sesión.");
+    await this.#ensureClientId();
     const response = await fetch(TOKEN_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
