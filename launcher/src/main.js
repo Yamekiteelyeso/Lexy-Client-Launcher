@@ -43,6 +43,7 @@ function createWindow() {
 }
 
 function registerIpc() {
+  ipcMain.handle("auth:configure-client-id", (_event, clientId) => auth.configureClientId(clientId));
   ipcMain.handle("auth:begin", async () => {
     const result = await auth.beginMicrosoftDeviceFlow();
     await shell.openExternal(result.verificationUri);
