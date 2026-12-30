@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "lexyclient",
+  "version": "${version}",
+  "name": "Lexy Client",
+  "description": "Custom client screens and modular HUD for Lexy Client.",
+  "authors": ["Lexy Client"],
+  "contact": { "sources": "https://github.com/Yamekiteelyeso/Lexy-Client-Launcher" },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.lexyclient.LexyClient"] },
+  "mixins": ["lexyclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
